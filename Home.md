@@ -16,9 +16,9 @@ Al compilar el programa, tras el CMD, aparece el menú de inicio. Desde este se 
 //AÑADIR IMÁGENES DEL JUEGO Y CÓDIGO IMPORTANTE
 * Funciones:
 
-Relativo a la estructura, hemos creado un fichero ".h" y un fichero ".c" para las distintas categorías principales del videojuego con el fin de tener las funciones organizadas en categorías, entre ellas, "menu", "laberinto", "enemies", "player", "game", "utilities" (fichero con las principales estructuras y funciones más usadas) "texto" y "tokens".
+Relativo a la estructura, hemos creado un fichero ".h" y un fichero ".c" para las distintas categorías principales del videojuego con el fin de tener las funciones organizadas en categorías, entre ellas, "menu", "laberinto", "enemies", "player", "game", "utilities" (fichero con las principales estructuras y funciones más usadas) "font" y "tokens".
 ![Captura](https://user-images.githubusercontent.com/99480993/170089397-af47dc93-4022-40c6-9aa5-f6c8f5a84838.JPG)
-Como ejemplo, presentamos la función "game":
+Como ejemplo, se presenta la función "game":
 
 ` int game(Window window, Textures tex, player_t* player, Mix_Chunk *recoger, Mix_Chunk *invisi)`
 
@@ -226,4 +226,5 @@ Como ejemplo, presentamos la función "game":
     return stage;
 }`
 
-Como puede verse, dentro de esta se encuentran otras funciones que se refieren a otros códigos para que el trabajo sea legible. Así, la propia función `int game(Window window, Textures tex, player_t* player, Mix_Chunk *recoger, Mix_Chunk *invisi)` es creada para ser llamada en el código principal con el fin ya mencionado.
+Como puede verse, dentro de esta se encuentran otras funciones que se refieren a códigos que se localizan en ficheros distintos para que el trabajo sea legible, siempre que se utilicen nombres descriptivos. Lo mismo pasa con la propia función `int game(Window window, Textures tex, player_t* player, Mix_Chunk *recoger, Mix_Chunk *invisi)` que es creada para ser llamada en el código principal, reduciendo el número de líneas de este.
+
