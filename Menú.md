@@ -1,8 +1,4 @@
 ## _JUEGO Y CÓDIGO_
-Para el desarrollo de nuestro laberinto hemos empleado C además de la librería gráfica SDL. Junto a la última se han descargado, además, librerías auxiliares de SDL, SDL_image, SDL_mixer y SDL_ttf, que facilitan algunas de las funciones de la librería base y acorta sus limitaciones.
-* Diagrama de flujo del juego y laberinto:
-
-![Programa_Flowchart](https://user-images.githubusercontent.com/99480993/170083988-8f998f09-9248-45d8-9374-ea5cd2769882.png)
 
 Al compilar el programa, tras el CMD, aparece el menú de inicio. Desde este se puede elegir salir del programa, tanto con la cruceta como con el botón "SALIR", acceder a los ajustes del juego con "AJUSTES", donde se puede activar o desactivar el sonido, acceder a una ayuda donde se explican los controles o a los créditos. Posteriormente, en "SCORES" se accede al listado de puntuaciones más altas y al pulsar "JUGAR" comienza el juego.
 
