@@ -1,9 +1,9 @@
 # HeavyWork
 ![logo](https://user-images.githubusercontent.com/99480993/170072667-20c3939d-0a1b-4c1b-a7f4-a90feaed71a3.jpg)
-## _INTRODUCCIÓN_
+## _Introducción_
 Cansado de una larga jornada laboral, buscas un respiro saliendo algo antes de la oficina. Sin embargo, esta tarea parece ser algo más complicada de lo que imaginas. En un alto edificio de negocios en el que diez de sus plantas están ocupadas por tu compañía, aunque afortunadamente tu lugar de trabajo se encuentra en la quinta, y que está repleto de compañeros que buscan un ascenso a toda costa y no dudarán en atraparte y delatarte, la tarea se asemeja bastante a escapar por los estrechos pasillos de un laberinto.
 Con tu astucia, recogiendo objetos y con tu poder de mimetismo tendrás que escapar en el menor tiempo posible del mundo HeavyWork. Juégalo.
-## _CONTROLES_
+## _Controles_
 Se ha de manejar HeavyWork mediante el teclado del PC. Para el movimiento se admite tanto el combo W A S D, hacia arriba, izquierda, abajo, derecha, respectivamente, o con las flechas que se encuentran cerca de "enter". Los objetos que se hallan en el mapa son recogidos automáticamente al pasar sobre ellos, no necesitando tecla de "recoger". La barra espaciadora da el superpoder de la invisibilidad, que oculta al personaje de los bots pero que también le da un tiempo de lentitud (7 segundos de invisibilidad y 10 segundos de lentitud a simultáneo).
 
 Cuando un bot alcanza al jugador, el protagonista pierde una vida. Para evitar situaciones en las que el jugador esté atrapado por varios enemigos y muera, justo al perder una se le dan 5 segundos de invencibilidad, no pudiendo ser detectado por las entidades.
@@ -12,7 +12,7 @@ En el mapa se encontrarán objetos que podrán ser cogidos o esquivados, tazas d
 ![Taza](https://user-images.githubusercontent.com/99480993/170290152-cafe69ce-218d-4b66-9688-55a5ca9b9a64.png)
 ![Pbillete](https://user-images.githubusercontent.com/99480993/170290258-5906fe88-6e4e-47f7-9da5-9da7792be99b.png)
 
-## _OBJETIVOS_
+## _Objetivos_
 Finalmente creemos importante hacer un repaso de los principales puntos que se decidieron en el comienzo del programa y comentar lo conseguido.
 
 1.- Crear un juego de escape del laberinto.
