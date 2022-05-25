@@ -22,10 +22,15 @@ Este primer objetivo está ilustrado por todo lo mencionado en las siguientes p�
 Dado que en un comienzo no teníamos pensada la idea de una temática como la actual, una oficina, hicimos el enfoque general. Aplicado al videojuego, los monstruos se corresponden con los compañeros de planta, los objetos son la taza de café, el suelo mojado y la puntuación en forma de billetes y la idea que más tarde pensamos como central, el poder de ser invisible.
 
 3.- Aprender a usar la librería SDL.
-SDL es el soporte visual al que hemos acudido, creando nuestras propias interfaces, texturas de objetos, personajes, etc. Desde un comienzo decidimos que queríamos experimentar con esta librería para conseguir un proyecto que se asemejase a los juegos de hace unos años.
+Desde un comienzo decidimos que queríamos experimentar con esta librería para conseguir un proyecto que se asemejase a los juegos de hace unos años. Para el desarrollo de nuestro laberinto hemos empleado C además de la librería gráfica SDL. Junto a la última se han descargado, además, librerías auxiliares de SDL, SDL_image, SDL_mixer y SDL_ttf, que facilitan algunas de las funciones de la librería base y acorta sus limitaciones.
+Con estas hemos creado nuestras propias interfaces, texturas de objetos, personajes, etc.
 
 4.-Investigar diferentes formas de generar un laberinto.
 Como se puede ver, si se inicia el juego varias veces, el laberinto generado es distinto en cada ocasión, al igual que ocurre en el cambio de planta. Finalmente nos decantamos por la idea de crear laberintos aleatorios en vez de introducir ficheros con unos predeterminados, para hacer un juego menos limitado. En el apartado de laberinto se desarrollará la idea.
+Para el desarrollo de nuestro laberinto hemos empleado C además de la librería gráfica SDL. Junto a la última se han descargado, además, librerías auxiliares de SDL, SDL_image, SDL_mixer y SDL_ttf, que facilitan algunas de las funciones de la librería base y acorta sus limitaciones.
 
+* Diagrama de flujo del juego:
+
+![Programa_Flowchart](https://user-images.githubusercontent.com/99480993/170083988-8f998f09-9248-45d8-9374-ea5cd2769882.png)
 
 
