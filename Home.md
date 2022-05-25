@@ -19,22 +19,27 @@ Para el desarrollo de nuestro laberinto hemos empleado C además de la librería
 ![Programa_Flowchart](https://user-images.githubusercontent.com/99480993/170083988-8f998f09-9248-45d8-9374-ea5cd2769882.png)
 
 Al compilar el programa, tras el CMD, aparece el menú de inicio. Desde este se puede elegir salir del programa, tanto con la cruceta como con el botón "SALIR", acceder a los ajustes del juego con "AJUSTES", donde se puede activar o desactivar el sonido, acceder a una ayuda donde se explican los controles o a los créditos. Posteriormente, en "SCORES" se accede al listado de puntuaciones más altas y al pulsar "JUGAR" comienza el juego.
+
 ![menu](https://user-images.githubusercontent.com/99480993/170289479-764a189b-1756-460f-9cde-7654945ffeb3.JPG)
 ![juego](https://user-images.githubusercontent.com/99480993/170289523-fecf493f-d129-4481-b10b-1a866568e4e6.JPG)
 ![player-bot](https://user-images.githubusercontent.com/99480993/170289596-d276bd5c-73e8-432b-9a88-26c284583607.JPG)
 ![invisible](https://user-images.githubusercontent.com/99480993/170289855-7c8694a9-35aa-4a00-8cef-4e97985bcaa9.JPG)
+
 
 El aspecto físico del jugador acompaña a las acciones que se le mandan hacer. Así, al moverse, su cuerpo se orienta en la dirección a la que se va. Su "skin" también se ve alterada al volverse invisible, teniendo mayor transparencia.
 
 * Funciones:
 
 Relativo a la estructura, hemos creado un fichero ".h" y un fichero ".c" para las distintas categorías principales del videojuego con el fin de tener las funciones organizadas en categorías. Entre estas, "menu", "laberinto", "enemies", "player", "game", "utilities" (fichero con las principales estructuras y funciones más usadas) "font" y "tokens".
+
 ![Captura](https://user-images.githubusercontent.com/99480993/170089397-af47dc93-4022-40c6-9aa5-f6c8f5a84838.JPG)
+
 Como ejemplo, se presenta la función "game":
 
-` int game(Window window, Textures tex, player_t* player, Mix_Chunk *recoger, Mix_Chunk *invisi)`
+ ```
+int game(Window window, Textures tex, player_t* player, Mix_Chunk *recoger, Mix_Chunk *invisi)
 
-`{
+{
 
     SDL_RenderClear(window.renderer);
     SDL_RenderCopy(window.renderer, tex.carga, NULL, NULL);
@@ -236,12 +241,252 @@ Como ejemplo, se presenta la función "game":
     }
 
     return stage;
-}`
+}
+ ```
+
 Esta es llamada en el código principal de HeavyWork y, como puede verse, es bastante amplia. La dinámica que se ha seguido en el proyecto es la de crear los ficheros, previamente mencionados, que alojan a este tipo de funciones a las que se le da un nombre representativo. Así pueden ser llamadas en el código principal, sin ensuciarlo (legibilidad), siempre pudiendo ser consultadas.
+Dado que todo el código se encuentra en el repositorio de GitHub, por la extensión de las funciones, vamos simplemente a presentar el prototipo de las que han sido usadas:
+
+***
+**Menú**
+
+`
+int menu(Window window, Textures tex, int *personaje, bool sonido, Mix_Music *musica);
+`
+***
+**Game**
+ ```
+int game(Window window, Textures tex, Mix_Chunk *recoger, Mix_Chunk *invisi);
+bool invencibilidad (float time, int *tiempo_fin_invencibilidad, bool invenc);
+int finvelo (float gametime, int ntokens, int tiempo_fin_rap, int tiempo_fin_lent, int velocidad);
+int exitScreen(Window window, Textures tex, long long int score);
+ ```
+
+***
+**Laberinto**
+ ```
+void generarLaberinto(M_Lab m_Lab);
+void drawLab(Window window, M_Lab m_Lab, Entity muros[], Textures tex);
+void DebugLab(M_Lab m_Lab);
+void movLab(Entity muros[], Entity *salida, int nmuros, key_buttons k, player_t player, Bot bot[],Tokens Tok[], int ntokens, int nbots, bool boton, float delta_time,int velocidad);
+void generarBots(M_Lab m_Lab, Bot bots[], int nbots, Textures tex, const Vector2i pPlayer);
+void generarTokens(M_Lab m_Lab,Tokens tokens[], int ncafe, int ndine, int ncharcos, Textures tex, Vector2i pPlayer);
+void generarSalida(Entity *salida, M_Lab m_Lab, const Vector2i pPlayer, Textures tex);
+void renderLab(Window window, Entity muros[], int nmuros, Entity salida);
+
+ ```
+
+***
+**Player** (estructuras y funciones)
+ ```
+
+typedef struct {
+    SDL_Texture* player_right;
+    SDL_Texture* player_left;
+    SDL_Texture* player_up;
+    SDL_Texture* player_down;
+
+    SDL_Texture* player_inv_right;
+    SDL_Texture* player_inv_left;
+    SDL_Texture* player_inv_up;
+    SDL_Texture* player_inv_down;
+
+    SDL_Texture* life;
+} player_textures_t;
+
+typedef enum {
+    MOVEMENT_UP = 0,
+    MOVEMENT_DOWN,
+    MOVEMENT_RIGHT,
+    MOVEMENT_LEFT,
+} player_direction_t;
+
+typedef struct {
+    SDL_Rect texture;
+    int num_vidas;
+    player_direction_t direction;
+    player_textures_t textures;
+} player_t;
+
+player_t* newPlayer(Vector2i initial_position, int num_vidas, player_textures_t textures);
+void renderPlayer(player_t* player, Window window, bool invisibilidad);
+float playerDist(player_t* v1, Bot bot, const Entity* muros, int num_muros);
+bool playerKill(player_t* player);
+bool invisibility(float time, int tiempo_fin_invisibilidad, bool boton, Mix_Chunk *invisi);
+void playerSetDirection(player_t* player, player_direction_t direction);
+int ColisionPlayer(const player_t player, Entity entity);
+
+ ```
+
+***
+
+**Enemies**
+ ```
+void bot_creator(Bot bot[], Vector2i p_initial[], SDL_Texture* tex, int nbots);
+void renderBot(Bot bots[], Window window, int nbots);
+void mov_bot (int num_aleat, Bot* bot, const Entity* muros, int num_muros, float delta_time);
+void perseguir(player_t* v1, Bot* bot, const Entity* muros, int num_muros,float delta_time, int invisibilidad);
+ ```
+
+***
+**Utilities**(estructuras y funciones)
+```
+typedef struct
+{
+    float x;
+    float y;
+
+} Vector2f; //Vector de dos dimensiones de decimales
+
+typedef struct
+{
+    int x;
+    int y;
+
+} Vector2i; //Vector de dos dimensiones de enteros
+
+typedef struct
+{
+    int x;
+    int y;
+    bool last;
+
+} Stack; //Una estructura stack de enteros
+
+typedef struct
+{
+    int w,h;
+    SDL_Window* window;
+    SDL_Renderer* renderer;
+
+} Window; //Estructura de ventana
+
+typedef struct
+{
+    SDL_Texture* menu;
+    SDL_Texture* ajustes;
+    SDL_Texture* ajusnos;
+    SDL_Texture* ayuda;
+    SDL_Texture* carga;
+    SDL_Texture* wall;
+    SDL_Texture* fondo;
+    SDL_Texture* player;
+    SDL_Texture* playerinv;
+    SDL_Texture* playerdrcha;
+    SDL_Texture* playerizqda;
+    SDL_Texture* playeratras;
+    SDL_Texture* playerinvatras;
+    SDL_Texture* playerinvdrcha;
+    SDL_Texture* playerinvizqda;
+    SDL_Texture* prox;
+    SDL_Texture* bot;
+    SDL_Texture* vida;
+    SDL_Texture* pause;
+    SDL_Texture* billete;
+    SDL_Texture* cafe;
+    SDL_Texture* charco;
+    SDL_Texture* salida;
+    SDL_Texture* creditos;
+    SDL_Texture* titulo_puntuacion;
+    SDL_Texture* boton;
+
+} Textures; //Estructura de las texturas
+
+typedef struct
+{
+    SDL_Texture* tex;
+    SDL_Rect src;
+    SDL_Rect dst;
+
+} Entity; //Estructura de los muros Y tokens
+
+typedef struct
+{
+    Entity entity;
+    bool collected; //Solo para Tokens
+    int type; //Solo para tipo token
+
+} Tokens;
+
+typedef struct
+{
+    Entity entity;
+
+} Bot;
+
+typedef struct {
+
+    bool W;
+    bool A;
+    bool S;
+    bool D;
+    bool SPACE;
+    bool ESC;
+    bool ESC_PREV;
+} key_buttons;
+
+
+void pushStack(Stack stack[],int x, int y);
+int popStack(Stack stack[]);
+SDL_Texture* loadTexture(const char p_file[], Window window);
+void renderFondo(Window window, SDL_Texture* tex);
+void renderPause(Window window, SDL_Texture* tex);
+void imprimirImagen(Window window, SDL_Texture* tex);
+int num_al (void);
+int ComprobarMuros(int new_x, int new_y, Vector2f v2, const Entity* muros, int num_muros);
+bool UpdateKeys(key_buttons* k, SDL_Event event, bool* game, bool* update);
+bool boton_invisibilidad (bool boton, float game_time, float *tiempo_boton_in, float *tiempo_boton_fin, float *tiempo_fin_invisibilidad, bool *invisibilidad, Mix_Chunk *invisi);
+int max(int v[],int n);
+```
+
+***
+**Tokens**(estructuras y funciones)
+```
+typedef struct
+{
+    SDL_Texture* tex;
+    SDL_Rect src;//Donde consigo la imagen
+    SDL_Rect dst;//Posición y escala en pantalla
+    bool collected;
+
+} Tokens_struct;
+
+void TokensCreator(Tokens Token[],Textures tex, Vector2i v[], int ncafe, int ndine, int ncharcos);
+void renderToken(Tokens Token[], Window window, int ntokens);
+void catchToken(Tokens Token[], int ntokens, player_t* player, Textures tex, Mix_Chunk *efecto, float gametime, int *tiempo_fin_rap, int *tiempo_fin_lent, int *velocidad, long long int *puntos);
+
+long long int readScoreFromFile(void);
+void writeScoreToFile(const char* filename, long long int score);
+```
+
+***
+
+***
+**Font**
+```
+typedef struct {
+    SDL_Texture* texture;
+    int w;
+    int h;
+} font_texture_t;
+
+font_texture_t newText(const char* text, SDL_Color colour, int font_size, Window window);
+```
+
 ## _OBJETIVOS_
-Finalmente creemos importante hacer un repaso por los principales puntos que se decidieron en el comienzo del programa y comentar lo conseguido.
-1. Crear un juego de escape del laberinto.
-Este primer objetivo está ilustrado por todo lo mencionado previamente. Se ha creado un videojuego que sigue unas dinámicas, y con una temática, escapar de la oficina sin perder las oportunidades o "vidas" que se tienen, recogiendo objetos de utilidad en la misión y acudiendo a la mecánica principal, el poder de mimetización en determinados intervalos de tiempo.
-2. Elaborar distintas mecánicas que el jugador deberá superar (monstruos, objetos, temporizador, etc).
+Finalmente creemos importante hacer un repaso de los principales puntos que se decidieron en el comienzo del programa y comentar lo conseguido.
+
+1.- Crear un juego de escape del laberinto.
+Este primer objetivo está ilustrado por todo lo mencionado previamente. Se ha creado un videojuego que sigue unas dinámicas, y con una temática, escapar de la oficina sin perder las oportunidades o "vidas" que se tienen, recogiendo objetos de utilidad en la misión y acudiendo a la mecánica principal, la invisibilidad en determinados intervalos de tiempo.
+
+2.- Elaborar distintas mecánicas que el jugador deberá superar (monstruos, objetos, temporizador, etc).
+Dado que en un comienzo no teníamos pensada la idea de una temática como la actual, una oficina, hicimos el enfoque general. Aplicado al videojuego, los monstruos se corresponden con los compañeros de planta, los objetos son la taza de café, el suelo mojado y la puntuación en forma de billetes y la idea que más tarde pensamos como central, el poder de ser invisible.
+
+3.- Aprender a usar la librería SDL.
+SDL es el soporte visual al que hemos acudido, creando nuestras propias interfaces, texturas de objetos, personajes, salida, etc.
+
+4.-Investigar diferentes formas de generar un laberinto.
+Como se puede ver, si se inicia el juego varias veces, el laberinto generado es distinto en cada ocasión, al igual que ocurre en el cambio de planta. Finalmente nos decantamos por la idea de crear laberintos aleatorios en vez de introducir ficheros con unos predeterminados, para hacer un juego menos limitado.
+
 
 
