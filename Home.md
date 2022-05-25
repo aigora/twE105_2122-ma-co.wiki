@@ -2,10 +2,16 @@
 ![logo](https://user-images.githubusercontent.com/99480993/170072667-20c3939d-0a1b-4c1b-a7f4-a90feaed71a3.jpg)
 ## _INTRODUCCIÓN_
 Cansado de una larga jornada laboral, buscas un respiro saliendo algo antes de la oficina. Sin embargo, esta tarea parece ser algo más complicada de lo que imaginas. En un alto edificio de negocios en el que diez de sus plantas están ocupadas por tu compañía, aunque afortunadamente tu lugar de trabajo se encuentra en la quinta, y que está repleto de compañeros que buscan un ascenso a toda costa y no dudarán en atraparte y delatarte, la tarea se asemeja bastante a escapar por los estrechos pasillos de un laberinto.
-Con tu astucia, recogiendo objetos y con tu poder de mimetismo en ciertas ocasiones tendrás que escapar en el menor tiempo posible del mundo HeavyWork. Juégalo.
+Con tu astucia, recogiendo objetos y con tu poder de mimetismo tendrás que escapar en el menor tiempo posible del mundo HeavyWork. Juégalo.
 ## _CONTROLES_
 Se ha de manejar HeavyWork mediante el teclado del PC. Para el movimiento se admite tanto el combo W A S D, hacia arriba, izquierda, abajo, derecha, respectivamente, o con las flechas que se encuentran cerca de "enter". Los objetos que se hallan en el mapa son recogidos automáticamente al pasar sobre ellos, no necesitando tecla de "recoger". La barra espaciadora da el superpoder de la invisibilidad, que oculta al personaje de los bots pero que también le da un tiempo de lentitud (7 segundos de invisibilidad y 10 segundos de lentitud a simultáneo).
-Cuando un bot alcanza al jugador, el protagonista pierde una vida. Para evitar situaciones en las que el jugador esté atrapado por varios enemigos y muera, justo al perder una se le da 5 segundos de invencibilidad, no pudiendo ser detectado por las entidades.
+
+Cuando un bot alcanza al jugador, el protagonista pierde una vida. Para evitar situaciones en las que el jugador esté atrapado por varios enemigos y muera, justo al perder una se le dan 5 segundos de invencibilidad, no pudiendo ser detectado por las entidades.
+En el mapa se encontrarán objetos que podrán ser cogidos o esquivados, tazas de café que aceleran al jugador, charcos que lo ralentizan o billetes que aumentan los puntos. Su efecto durará 5 segundos y, si recoges más del mismo tipo en un corto periodo, el tiempo de efecto se acumulará, al igual que si estás bajo la acción de la lentitud podrás anularla con una buena taza de café.
+
+![Taza](https://user-images.githubusercontent.com/99480993/170290152-cafe69ce-218d-4b66-9688-55a5ca9b9a64.png)
+![Pbillete](https://user-images.githubusercontent.com/99480993/170290258-5906fe88-6e4e-47f7-9da5-9da7792be99b.png)
+
 ## _JUEGO Y CÓDIGO_
 Para el desarrollo de nuestro laberinto hemos empleado C además de la librería gráfica SDL. Junto a la última se han descargado, además, librerías auxiliares de SDL, SDL_image, SDL_mixer y SDL_ttf, que facilitan algunas de las funciones de la librería base y acorta sus limitaciones.
 * Diagrama de flujo del juego y laberinto:
@@ -13,10 +19,16 @@ Para el desarrollo de nuestro laberinto hemos empleado C además de la librería
 ![Programa_Flowchart](https://user-images.githubusercontent.com/99480993/170083988-8f998f09-9248-45d8-9374-ea5cd2769882.png)
 
 Al compilar el programa, tras el CMD, aparece el menú de inicio. Desde este se puede elegir salir del programa, tanto con la cruceta como con el botón "SALIR", acceder a los ajustes del juego con "AJUSTES", donde se puede activar o desactivar el sonido, acceder a una ayuda donde se explican los controles o a los créditos. Posteriormente, en "SCORES" se accede al listado de puntuaciones más altas y al pulsar "JUGAR" comienza el juego.
-//AÑADIR IMÁGENES DEL JUEGO Y CÓDIGO IMPORTANTE
+![menu](https://user-images.githubusercontent.com/99480993/170289479-764a189b-1756-460f-9cde-7654945ffeb3.JPG)
+![juego](https://user-images.githubusercontent.com/99480993/170289523-fecf493f-d129-4481-b10b-1a866568e4e6.JPG)
+![player-bot](https://user-images.githubusercontent.com/99480993/170289596-d276bd5c-73e8-432b-9a88-26c284583607.JPG)
+![invisible](https://user-images.githubusercontent.com/99480993/170289855-7c8694a9-35aa-4a00-8cef-4e97985bcaa9.JPG)
+
+El aspecto físico del jugador acompaña a las acciones que se le mandan hacer. Así, al moverse, su cuerpo se orienta en la dirección a la que se va. Su "skin" también se ve alterada al volverse invisible, teniendo mayor transparencia.
+
 * Funciones:
 
-Relativo a la estructura, hemos creado un fichero ".h" y un fichero ".c" para las distintas categorías principales del videojuego con el fin de tener las funciones organizadas en categorías, entre ellas, "menu", "laberinto", "enemies", "player", "game", "utilities" (fichero con las principales estructuras y funciones más usadas) "font" y "tokens".
+Relativo a la estructura, hemos creado un fichero ".h" y un fichero ".c" para las distintas categorías principales del videojuego con el fin de tener las funciones organizadas en categorías. Entre estas, "menu", "laberinto", "enemies", "player", "game", "utilities" (fichero con las principales estructuras y funciones más usadas) "font" y "tokens".
 ![Captura](https://user-images.githubusercontent.com/99480993/170089397-af47dc93-4022-40c6-9aa5-f6c8f5a84838.JPG)
 Como ejemplo, se presenta la función "game":
 
@@ -225,6 +237,11 @@ Como ejemplo, se presenta la función "game":
 
     return stage;
 }`
+Esta es llamada en el código principal de HeavyWork y, como puede verse, es bastante amplia. La dinámica que se ha seguido en el proyecto es la de crear los ficheros, previamente mencionados, que alojan a este tipo de funciones a las que se le da un nombre representativo. Así pueden ser llamadas en el código principal, sin ensuciarlo (legibilidad), siempre pudiendo ser consultadas.
+## _OBJETIVOS_
+Finalmente creemos importante hacer un repaso por los principales puntos que se decidieron en el comienzo del programa y comentar lo conseguido.
+1. Crear un juego de escape del laberinto.
+Este primer objetivo está ilustrado por todo lo mencionado previamente. Se ha creado un videojuego que sigue unas dinámicas, y con una temática, escapar de la oficina sin perder las oportunidades o "vidas" que se tienen, recogiendo objetos de utilidad en la misión y acudiendo a la mecánica principal, el poder de mimetización en determinados intervalos de tiempo.
+2. Elaborar distintas mecánicas que el jugador deberá superar (monstruos, objetos, temporizador, etc).
 
-Como puede verse, dentro de esta se encuentran otras funciones que se refieren a códigos que se localizan en ficheros distintos para que el trabajo sea legible, siempre que se utilicen nombres descriptivos. Lo mismo pasa con la propia función `int game(Window window, Textures tex, player_t* player, Mix_Chunk *recoger, Mix_Chunk *invisi)` que es creada para ser llamada en el código principal, reduciendo el número de líneas de este.
 
