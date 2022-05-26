@@ -1,6 +1,10 @@
 # Bots
 Los enemigos tienen un movimiento aleatorio que se da durante todo el tiempo de juego. Sin embargo, cuando estos detectan al personaje en un rango determinado, existen dos posibilidades. Para evitar la detección a través de muros, se hace una comprobación de si un vector que une al enemigo con el jugador comparte coordenadas con un muro. En caso afirmativo, no se producirá la detección y el bot continuará con su movimiento previo, en caso afirmativo, lo perseguirá.
-En esa persecución, puede darse el caso de que el jugador ya haya usado la invisibilidad y esté en el tiempo de recarga en el que todavía se sigue yendo lento. De esta manera, el bot lo capturará y le quitará una de las cinco vidas que aparecen al iniciar cada nivel. Tras ello, para evitar situaciones en las que el personaje principal se vea rodeado de enemigos y estos lo maten, se le ha dado un tiempo de invencibilidad, 5 segundos, en los que no podrá ser detectado por nadie.
+
+En esa persecución, puede darse el caso de que el jugador ya haya usado la invisibilidad y esté en el tiempo de recarga, en el que todavía se sigue yendo a menor velocidad. De esta manera, el bot lo capturará y le quitará una de las cinco vidas que aparecen al iniciar cada nivel. Tras ello, para evitar situaciones en las que el personaje principal se vea rodeado de enemigos y estos lo eliminen, se le ha dado un tiempo de invencibilidad, 5 segundos, en los que no podrá ser detectado por nadie.
+
+El funcionamiento de la invencibilidad es el mismo que se ha empleado para la velocidad de los tokens y la invisibilidad. Al ser llamada cuando se pierde una vida, se hace verdadero el bool asociado a esta y se le asigna un valor a la variable tiempo_fin_invencibilidad. Este es la suma del tiempo en el que se cambia el booleano y el tiempo que queremos que dure, 5 segundos. Se comprueba si el tiempo de juego en cada instante es igual a tiempo_fin_invencibilidad para entonces hacer el booleano falso.
+
 ## Funciones
 ### 1. Creación y renderización de bots:
 ```
@@ -117,5 +121,43 @@ void perseguir(player_t* v1, Bot* bot, const Entity* muros, int num_muros,float 
         bot->entity.dst.x = new_x;
         bot->entity.dst.y = new_y;
 }
+}
+```
+4. Invencibilidad:
+```
+bool invencibilidad (float time, int *tiempo_fin_invencibilidad, bool invenc)
+{
+    int t_ent,i;
+    t_ent = (int) time;
+
+    if (invenc == false)
+    {
+        *tiempo_fin_invencibilidad = t_ent+5;
+        return true;
+    }
+
+    else if (t_ent == *tiempo_fin_invencibilidad)
+        return false;
+
+    else return true;
+}
+```
+5. Invisibilidad:
+```
+bool invisibility(float time, int tiempo_fin_invisibilidad, bool boton, Mix_Chunk *invisi)
+{
+    int t_ent;
+    t_ent = (int) time;
+
+    if(boton == 1)
+    {
+        Mix_PlayChannel( -1, invisi, 0 );
+        return true;
+    }
+    else if (t_ent<tiempo_fin_invisibilidad)
+        {
+            return true;
+        }
+        else return false;
 }
 ```
