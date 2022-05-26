@@ -123,7 +123,7 @@ void perseguir(player_t* v1, Bot* bot, const Entity* muros, int num_muros,float 
 }
 }
 ```
-4. Invencibilidad:
+### 4. Invencibilidad:
 ```
 bool invencibilidad (float time, int *tiempo_fin_invencibilidad, bool invenc)
 {
@@ -142,7 +142,7 @@ bool invencibilidad (float time, int *tiempo_fin_invencibilidad, bool invenc)
     else return true;
 }
 ```
-5. Invisibilidad:
+### 5. Invisibilidad:
 ```
 bool invisibility(float time, int tiempo_fin_invisibilidad, bool boton, Mix_Chunk *invisi)
 {
